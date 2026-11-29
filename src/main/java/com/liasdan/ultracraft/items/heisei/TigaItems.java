@@ -34,7 +34,15 @@ public class TigaItems {
                     new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 1,true,false),
                     new MobEffectInstance(MobEffects.JUMP, 40, 1,true,false),
                     new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 1,true,false),
-                    new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 1,true,false)).AddToTabList(UltraTabs.TDG));
+                    new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 1,true,false))
+            {
+                public void SetUnlimitedModels(List<RenderLayerInfo> layerInfo, ItemStack itemStack, LivingEntity rider, EquipmentSlot slot) {
+                    if (slot == EquipmentSlot.HEAD && rider.getHealth()<5) {
+                        if (((rider.tickCount / 15) & 1) == 0) layerInfo.add(new RenderLayerInfo("ace_red_color_timer","ace"));
+                        else layerInfo.add(new RenderLayerInfo("ace_dark_color_timer","ace"));
+                    }
+                }
+            }.AddToTabList(UltraTabs.TDG));
 
     public static final DeferredItem<Item> TIGA_POWER_TYPE_ENERGY = ITEMS.register("tiga_power_type_energy",
             () -> new UltraFormChangeItem(new Item.Properties(),0,"_power_type","tiga","",
@@ -42,7 +50,15 @@ public class TigaItems {
                     new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 3,true,false),
                     new MobEffectInstance(MobEffects.JUMP, 40, 1,true,false),
                     new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 1,true,false),
-                    new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false)).AddToTabList(UltraTabs.TDG));
+                    new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false))
+            {
+                public void SetUnlimitedModels(List<RenderLayerInfo> layerInfo, ItemStack itemStack, LivingEntity rider, EquipmentSlot slot) {
+                    if (slot == EquipmentSlot.HEAD && rider.getHealth()<5) {
+                        if (((rider.tickCount / 15) & 1) == 0) layerInfo.add(new RenderLayerInfo("ace_red_color_timer","ace"));
+                        else layerInfo.add(new RenderLayerInfo("ace_dark_color_timer","ace"));
+                    }
+                }
+            }.AddToTabList(UltraTabs.TDG));
 
     public static final DeferredItem<Item> TIGA_SKY_TYPE_ENERGY = ITEMS.register("tiga_sky_type_energy",
             () -> new UltraFormChangeItem(new Item.Properties(),0,"_sky_type","tiga","",
@@ -50,7 +66,15 @@ public class TigaItems {
                     new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 1,true,false),
                     new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false),
                     new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 1,true,false),
-                    new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false)).AddToTabList(UltraTabs.TDG));
+                    new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false))
+            {
+                public void SetUnlimitedModels(List<RenderLayerInfo> layerInfo, ItemStack itemStack, LivingEntity rider, EquipmentSlot slot) {
+                    if (slot == EquipmentSlot.HEAD && rider.getHealth()<5) {
+                        if (((rider.tickCount / 15) & 1) == 0) layerInfo.add(new RenderLayerInfo("ace_red_color_timer","ace"));
+                        else layerInfo.add(new RenderLayerInfo("ace_dark_color_timer","ace"));
+                    }
+                }
+            }.AddToTabList(UltraTabs.TDG));
 
     public static final DeferredItem<Item> TIGA_DARK_ENERGY = ITEMS.register("tiga_dark_energy",
             () -> new UltraFormChangeItem(new Item.Properties(),0,"","tiga_dark","",
@@ -58,7 +82,15 @@ public class TigaItems {
                     new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 1,true,false),
                     new MobEffectInstance(MobEffects.JUMP, 40, 1,true,false),
                     new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 1,true,false),
-                    new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 1,true,false)).AddToTabList(UltraTabs.TDG));
+                    new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 1,true,false))
+            {
+                public void SetUnlimitedModels(List<RenderLayerInfo> layerInfo, ItemStack itemStack, LivingEntity rider, EquipmentSlot slot) {
+                    if (slot == EquipmentSlot.HEAD && rider.getHealth()<5) {
+                        if (((rider.tickCount / 15) & 1) == 0) layerInfo.add(new RenderLayerInfo("ace_red_color_timer","ace"));
+                        else layerInfo.add(new RenderLayerInfo("ace_dark_color_timer","ace"));
+                    }
+                }
+            }.AddToTabList(UltraTabs.TDG));
 
     public static final DeferredItem<Item> TIGA_DARK_TORNADO_ENERGY = ITEMS.register("tiga_dark_tornado_energy",
             () -> new UltraFormChangeItem(new Item.Properties(),0,"_tornado","tiga_dark","",
@@ -66,7 +98,15 @@ public class TigaItems {
                     new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 3,true,false),
                     new MobEffectInstance(MobEffects.JUMP, 40, 1,true,false),
                     new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 1,true,false),
-                    new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false)).AddToTabList(UltraTabs.TDG));
+                    new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false))
+            {
+                public void SetUnlimitedModels(List<RenderLayerInfo> layerInfo, ItemStack itemStack, LivingEntity rider, EquipmentSlot slot) {
+                    if (slot == EquipmentSlot.HEAD && rider.getHealth()<5) {
+                        if (((rider.tickCount / 15) & 1) == 0) layerInfo.add(new RenderLayerInfo("ace_red_color_timer","ace"));
+                        else layerInfo.add(new RenderLayerInfo("ace_dark_color_timer","ace"));
+                    }
+                }
+            }.AddToTabList(UltraTabs.TDG));
 
     public static final DeferredItem<Item> TIGA_DARK_BLAST_ENERGY = ITEMS.register("tiga_dark_blast_energy",
             () -> new UltraFormChangeItem(new Item.Properties(),0,"_blast","tiga_dark","",
@@ -74,7 +114,15 @@ public class TigaItems {
                     new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 1,true,false),
                     new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false),
                     new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 1,true,false),
-                    new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false)).AddToTabList(UltraTabs.TDG));
+                    new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false))
+            {
+                public void SetUnlimitedModels(List<RenderLayerInfo> layerInfo, ItemStack itemStack, LivingEntity rider, EquipmentSlot slot) {
+                    if (slot == EquipmentSlot.HEAD && rider.getHealth()<5) {
+                        if (((rider.tickCount / 15) & 1) == 0) layerInfo.add(new RenderLayerInfo("ace_red_color_timer","ace"));
+                        else layerInfo.add(new RenderLayerInfo("ace_dark_color_timer","ace"));
+                    }
+                }
+            }.AddToTabList(UltraTabs.TDG));
 
     public static final DeferredItem<Item> GLITTER_TIGA_ENERGY = ITEMS.register("glitter_tiga_energy",
             () -> new UltraFormChangeItem(new Item.Properties(),0,"_multi_type","tiga","",
@@ -88,6 +136,10 @@ public class TigaItems {
                     RenderType glitter = RenderType.breezeEyes(ResourceLocation.fromNamespaceAndPath(UltraCraftCore.MODID,"textures/armor/glitter.png"));
                     if (slot == EquipmentSlot.HEAD)
                         layerInfo.add(new RenderLayerInfo(glitter, null));
+                    if (slot == EquipmentSlot.HEAD && rider.getHealth()<5) {
+                        if (((rider.tickCount / 15) & 1) == 0) layerInfo.add(new RenderLayerInfo("ace_red_color_timer","ace"));
+                        else layerInfo.add(new RenderLayerInfo("ace_dark_color_timer","ace"));
+                    }
                 }
             }.AddToTabList(UltraTabs.TDG));
 

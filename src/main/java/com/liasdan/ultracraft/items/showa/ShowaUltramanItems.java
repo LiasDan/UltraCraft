@@ -108,7 +108,15 @@ public class ShowaUltramanItems {
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 1,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 1,true,false),
-					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false)).AddToTabList(UltraTabs.ULTRAMAN));
+					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false))
+			{
+				public void SetUnlimitedModels(List<RenderLayerInfo> layerInfo, ItemStack itemStack, LivingEntity rider, EquipmentSlot slot) {
+					if (slot == EquipmentSlot.HEAD && rider.getHealth()<5) {
+						if (((rider.tickCount / 15) & 1) == 0) layerInfo.add(new RenderLayerInfo("ace_red_color_timer","ace"));
+						else layerInfo.add(new RenderLayerInfo("ace_dark_color_timer","ace"));
+					}
+				}
+			}.ChangeModel("geo/ace.geo.json").AddToTabList(UltraTabs.ULTRAMAN));
 
 	public static final DeferredItem<Item> FATHER_ENERGY = ITEMS.register("father_energy",
 			() -> new UltraFormChangeItem(new Item.Properties(),0,"","father_of_ultra","",
@@ -116,7 +124,15 @@ public class ShowaUltramanItems {
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 1,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 1,true,false),
-					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false)).AddToTabList(UltraTabs.ULTRAMAN));
+					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false))
+			{
+				public void SetUnlimitedModels(List<RenderLayerInfo> layerInfo, ItemStack itemStack, LivingEntity rider, EquipmentSlot slot) {
+					if (slot == EquipmentSlot.HEAD && rider.getHealth()<5) {
+						if (((rider.tickCount / 15) & 1) == 0) layerInfo.add(new RenderLayerInfo("ace_red_color_timer","ace"));
+						else layerInfo.add(new RenderLayerInfo("ace_dark_color_timer","ace"));
+					}
+				}
+			}.ChangeModel("geo/father.geo.json").AddToTabList(UltraTabs.ULTRAMAN));
 
 	public static final DeferredItem<Item> TARO_ENERGY = ITEMS.register("taro_energy",
 			() -> new UltraFormChangeItem(new Item.Properties(),0,"","taro","",
@@ -124,7 +140,15 @@ public class ShowaUltramanItems {
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 1,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 1,true,false),
-					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false)).AddToTabList(UltraTabs.ULTRAMAN));
+					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false))
+			{
+				public void SetUnlimitedModels(List<RenderLayerInfo> layerInfo, ItemStack itemStack, LivingEntity rider, EquipmentSlot slot) {
+					if (slot == EquipmentSlot.HEAD && rider.getHealth()<5) {
+						if (((rider.tickCount / 15) & 1) == 0) layerInfo.add(new RenderLayerInfo("taro_red_color_timer","taro"));
+						else layerInfo.add(new RenderLayerInfo("taro_dark_color_timer","taro"));
+					}
+				}
+			}.ChangeModel("geo/taro.geo.json").AddToTabList(UltraTabs.ULTRAMAN));
 
 	public static final DeferredItem<Item> MOTHER_ENERGY = ITEMS.register("mother_energy",
 			() -> new UltraFormChangeItem(new Item.Properties(),0,"","mother_of_ultra","",
@@ -132,7 +156,15 @@ public class ShowaUltramanItems {
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 1,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 1,true,false),
-					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false)).AddToTabList(UltraTabs.ULTRAMAN));
+					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false))
+			{
+				public void SetUnlimitedModels(List<RenderLayerInfo> layerInfo, ItemStack itemStack, LivingEntity rider, EquipmentSlot slot) {
+					if (slot == EquipmentSlot.HEAD && rider.getHealth()<5) {
+						if (((rider.tickCount / 15) & 1) == 0) layerInfo.add(new RenderLayerInfo("mother_of_ultra_red_color_timer","mother"));
+						else layerInfo.add(new RenderLayerInfo("mother_of_ultra_dark_color_timer","mother"));
+					}
+				}
+			}.ChangeModel("geo/mother.geo.json").AddToTabList(UltraTabs.ULTRAMAN));
 
 	public static final DeferredItem<Item> LEO_MANTLE = ITEMS.register("leo_mantle",
 			() -> new UltraFormChangeItem(new Item.Properties(),0,"","leo","",
@@ -145,6 +177,10 @@ public class ShowaUltramanItems {
 				public void SetUnlimitedModels(List<RenderLayerInfo> layerInfo, ItemStack itemStack, LivingEntity rider, EquipmentSlot slot) {
 					if (slot == EquipmentSlot.HEAD)
 						layerInfo.add(new RenderLayerInfo("leo_mantle", "ultracape"));
+					if (slot == EquipmentSlot.HEAD && rider.getHealth()<5) {
+						if (((rider.tickCount / 15) & 1) == 0) layerInfo.add(new RenderLayerInfo("ace_red_color_timer",null));
+						else layerInfo.add(new RenderLayerInfo("ace_dark_color_timer",null));
+					}
 				}
 			});
 	public static final DeferredItem<Item> LEO_ENERGY = ITEMS.register("leo_energy",
@@ -154,7 +190,14 @@ public class ShowaUltramanItems {
 					new MobEffectInstance(MobEffects.JUMP, 40, 1,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 1,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false))
-			.addSwitchForm(LEO_MANTLE.get()).AddToTabList(UltraTabs.ULTRAMAN));
+			{
+				public void SetUnlimitedModels(List<RenderLayerInfo> layerInfo, ItemStack itemStack, LivingEntity rider, EquipmentSlot slot) {
+					if (slot == EquipmentSlot.HEAD && rider.getHealth()<5) {
+						if (((rider.tickCount / 15) & 1) == 0) layerInfo.add(new RenderLayerInfo("ace_red_color_timer",null));
+						else layerInfo.add(new RenderLayerInfo("ace_dark_color_timer",null));
+					}
+				}
+			}.addSwitchForm(LEO_MANTLE.get()).AddToTabList(UltraTabs.ULTRAMAN));
 
 	public static final DeferredItem<Item> ASTRA_ENERGY = ITEMS.register("astra_energy",
 			() -> new UltraFormChangeItem(new Item.Properties(),0,"","astra","",
@@ -162,7 +205,15 @@ public class ShowaUltramanItems {
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 1,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 1,true,false),
-					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false)).AddToTabList(UltraTabs.ULTRAMAN));
+					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false))
+			{
+				public void SetUnlimitedModels(List<RenderLayerInfo> layerInfo, ItemStack itemStack, LivingEntity rider, EquipmentSlot slot) {
+					if (slot == EquipmentSlot.HEAD && rider.getHealth()<5) {
+						if (((rider.tickCount / 15) & 1) == 0) layerInfo.add(new RenderLayerInfo("ace_red_color_timer",null));
+						else layerInfo.add(new RenderLayerInfo("ace_dark_color_timer",null));
+					}
+				}
+			}.AddToTabList(UltraTabs.ULTRAMAN));
 
 	public static final DeferredItem<Item> KING_MANTLE = ITEMS.register("king_mantle",
 			() -> new UltraFormChangeItem(new Item.Properties(),0,"_mantle","king","king_buckle",
@@ -210,7 +261,15 @@ public class ShowaUltramanItems {
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 1,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 1,true,false),
-					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false)).AddToTabList(UltraTabs.ULTRAMAN));
+					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false))
+			{
+				public void SetUnlimitedModels(List<RenderLayerInfo> layerInfo, ItemStack itemStack, LivingEntity rider, EquipmentSlot slot) {
+					if (slot == EquipmentSlot.HEAD && rider.getHealth()<5) {
+						if (((rider.tickCount / 15) & 1) == 0) layerInfo.add(new RenderLayerInfo("ace_red_color_timer",null));
+						else layerInfo.add(new RenderLayerInfo("ace_dark_color_timer",null));
+					}
+				}
+			}.AddToTabList(UltraTabs.ULTRAMAN));
 
 	public static final DeferredItem<Item> YULLIAN_ENERGY = ITEMS.register("yullian_energy",
 			() -> new UltraFormChangeItem(new Item.Properties(),0,"","yullian","",
@@ -250,7 +309,15 @@ public class ShowaUltramanItems {
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 1,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 1,true,false),
-					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false)).AddToTabList(UltraTabs.ULTRAMAN));
+					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false))
+			{
+				public void SetUnlimitedModels(List<RenderLayerInfo> layerInfo, ItemStack itemStack, LivingEntity rider, EquipmentSlot slot) {
+					if (slot == EquipmentSlot.HEAD && rider.getHealth()<5) {
+						if (((rider.tickCount / 15) & 1) == 0) layerInfo.add(new RenderLayerInfo("great_red_color_timer",null));
+						else layerInfo.add(new RenderLayerInfo("great_dark_color_timer",null));
+					}
+				}
+			}.AddToTabList(UltraTabs.ULTRAMAN));
 
 	public static final DeferredItem<Item> POWERED_ENERGY = ITEMS.register("powered_energy",
 			() -> new UltraFormChangeItem(new Item.Properties(),0,"","powered","",
@@ -258,7 +325,14 @@ public class ShowaUltramanItems {
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 1,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 1,true,false),
-					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false)).AddToTabList(UltraTabs.ULTRAMAN));
+					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false))
+			{
+				public void SetUnlimitedModels(List<RenderLayerInfo> layerInfo, ItemStack itemStack, LivingEntity rider, EquipmentSlot slot) {
+					if (slot == EquipmentSlot.HEAD && rider.getHealth()<5) {
+							layerInfo.add(new RenderLayerInfo("powered_red", null));
+					}
+				}
+			}.AddToTabList(UltraTabs.ULTRAMAN));
 
 	public static final DeferredItem<Item> ZEARTH_ENERGY = ITEMS.register("zearth_energy",
 			() -> new UltraFormChangeItem(new Item.Properties(),0,"","zearth","",
