@@ -90,6 +90,6 @@ public class AlienEmperaEntity extends BaseFootsoldierEntity implements GeoEntit
                 .add(Attributes.MOVEMENT_SPEED,(double)0.2F)
                 .add(Attributes.ATTACK_DAMAGE, 15.0D)
                 .add(Attributes.ARMOR, 4.0D)
-                .add(Attributes.MAX_HEALTH, 100.0D);
+                .add(Attributes.MAX_HEALTH, 250.0D);
     }
 }

@@ -3,6 +3,8 @@
     "#ultracraft:head",
     "#ultracraft:torso",
     "#ultracraft:legs",
-    "#ultracraft:riser"
+    "#ultracraft:riser",
+    "#ultracraft:gun",
+    "#ultracraft:sword_gun"
   ]
 }

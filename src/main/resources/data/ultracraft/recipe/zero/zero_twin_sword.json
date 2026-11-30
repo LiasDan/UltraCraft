@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "zero",
+  "ingredients": [
+	{
+      "item": "ultracraft:zero_slugger"
+    },
+	{
+      "item": "ultracraft:zero_slugger"
+    }
+  ],
+  "result": {
+    "id": "ultracraft:zero_twin_sword"
+  }
+}

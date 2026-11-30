@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "land_of_light_fragment",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "ultracraft:land_of_light_fragment"
+    }
+  },
+  "result": {
+    "id": "ultracraft:land_of_light_block"
+  }
+}

@@ -6,11 +6,13 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "ultracraft:hikari_energy"
+          "name": "ultracraft:hikari_energy",
+          "weight": 3
         },
         {
           "type": "minecraft:item",
-          "name": "ultracraft:arb_gear_gem"
+          "name": "ultracraft:arb_gear_gem",
+          "weight": 2
         },
         {
           "type": "minecraft:item",

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ultracraft:neo_frontier_space_dust_block"
+    }
+  ],
+  "result": {
+    "id": "ultracraft:neo_frontier_space_dust",
+    "count": 9
+  }
+}

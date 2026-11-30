@@ -18,25 +18,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class UCAttributes extends Event implements IModBusEvent {
     public static final DeferredRegister<Attribute> REGISTRY = DeferredRegister.create(BuiltInRegistries.ATTRIBUTE, UltraCraftCore.MODID);
 
-    public static final DeferredHolder<Attribute, Attribute> TOJIMA = REGISTRY.register("tojima",
-            () -> new RangedAttribute(
-                    "attribute.ultracraftcore.tojima",
-                    0,
-                    0,
-                    100
-            ).setSyncable(true)
-    );
-
     public static final DeferredHolder<Attribute, Attribute> WIND = REGISTRY.register("wind",
             () -> new BooleanAttribute(
                     "attribute.ultracraftcore.wind",
-                    false
-            ).setSyncable(true)
-    );
-
-    public static final DeferredHolder<Attribute, Attribute> MUTEKI = REGISTRY.register("muteki",
-            () -> new BooleanAttribute(
-                    "attribute.ultracraftcore.muteki",
                     false
             ).setSyncable(true)
     );
@@ -127,7 +111,7 @@ public class UCAttributes extends Event implements IModBusEvent {
                     "attribute.ultracraftcore.is_transforming",
                     0,
                     0,
-                    30
+                    300
             ).setSyncable(true)
     );
 

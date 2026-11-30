@@ -23,6 +23,14 @@ public class UltraBlocks {
 	
 	public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(UltraCraftCore.MODID);
 
+	public static final DeferredBlock<Block> LAND_OF_LIGHT_BLOCK = registerBlock("land_of_light_block",
+			() -> new Block(BlockBehaviour.Properties.of()
+					.strength(4f).requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
+
+	public static final DeferredBlock<Block> NEO_FRONTIER_SPACE_DUST_BLOCK = registerBlock("neo_frontier_space_dust_block",
+			() -> new Block(BlockBehaviour.Properties.of()
+					.strength(4f).requiresCorrectToolForDrops().sound(SoundType.SAND)));
+
 	public static final DeferredBlock<Block> METEOR = registerBlock("meteor",
 			() -> new BaseBlockDropExperience(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)
 					.strength(2f).requiresCorrectToolForDrops().strength(4.5F, 3.0F), UniformInt.of(2, 6)).AddToTabList(UltraTabs.BLOCKS));

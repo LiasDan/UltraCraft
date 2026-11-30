@@ -5,6 +5,7 @@ import com.liasdan.ultracraft.client.renderer.armor.render_layer.render_layer_in
 import com.liasdan.ultracraft.effect.EffectCore;
 import com.liasdan.ultracraft.items.OtherItems;
 import com.liasdan.ultracraft.items.UltraTabs;
+import com.liasdan.ultracraft.items.new_gen.ZeroItems;
 import com.liasdan.ultracraft.items.others.BaseSwordItem;
 import com.liasdan.ultracraft.items.others.UltraArmorItem;
 import com.liasdan.ultracraft.items.others.UltraFormChangeItem;
@@ -82,6 +83,9 @@ public class ShowaUltramanItems {
 				public void SetUnlimitedModels(List<RenderLayerInfo> layerInfo, ItemStack itemStack, LivingEntity rider, EquipmentSlot slot) {
 					if (slot == EquipmentSlot.HEAD && rider.getHealth()<5) {
 						if (((rider.tickCount / 15) & 1) == 0) layerInfo.add(new RenderLayerInfo("ultra_seven_x_dark_beam_lamp","seven"));
+					}
+					if (!rider.isHolding(EYE_SLUGGER.get())) {
+						layerInfo.add(new RenderLayerInfo("eye_slugger", "seven"));
 					}
 				}
 			}.ChangeModel("geo/seven.geo.json").AddToTabList(UltraTabs.ULTRAMAN));

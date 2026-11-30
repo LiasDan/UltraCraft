@@ -1,11 +1,11 @@
 package com.liasdan.ultracraft.items.others;
 
-
 import com.google.common.collect.Lists;
 import com.liasdan.ultracraft.UltraCraftCore;
 import com.liasdan.ultracraft.client.renderer.armor.render_layer.render_layer_info.RenderLayerInfo;
 import com.liasdan.ultracraft.effect.EffectCore;
 import com.liasdan.ultracraft.items.OtherItems;
+import com.liasdan.ultracraft.world.attribute.UCAttributes;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
@@ -17,6 +17,7 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -25,6 +26,7 @@ import net.minecraft.world.level.Level;
 import software.bernie.geckolib.cache.GeckoLibCache;
 
 import javax.annotation.Nullable;
+import java.awt.print.Book;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -51,8 +53,11 @@ public class UltraFormChangeItem extends BaseItem {
 	private String UPDATED_MODEL_ANIMATION;
 	private String FLYING_MODEL;
 	private Boolean SET_PLAYER_MODEL_INVISIBLE = false;
+
+	private Boolean SET_SHOW_HEAD = false;
 	private Boolean SET_SHOW_FACE = false;
 	private Boolean SET_SHOW_UNDER = false;
+	private Boolean SET_SHOW_PLAYER = false;
 
 	private Boolean USE_WALK = false;
 	private Boolean HAS_CAPE = false;
@@ -62,6 +67,7 @@ public class UltraFormChangeItem extends BaseItem {
 	private Item SWITCH_ITEM;
 	private Boolean RESET_FORM = false;
 	private Boolean RESET_FORM_MAIN = false;
+	private Boolean ATTACK_FORM = false;
 
 	private Boolean SET_TO_ARMOR_FORM = false;
 
@@ -89,26 +95,27 @@ public class UltraFormChangeItem extends BaseItem {
 
 	private int Store_num =1;
 
+	private Double formDelay = 30d;
 	private Double henshinTick = 30d;
 
 
-	public UltraFormChangeItem(Properties properties, int belt, String formName, String rangername, String beltTex, MobEffectInstance... effects) {
+	public UltraFormChangeItem(Properties properties, int belt, String formName, String ultraname, String beltTex, MobEffectInstance... effects) {
 		super( properties);
 
 		potionEffectList = Lists.newArrayList(effects);
 		FORM_NAME = formName;
 		BELT_TEX = beltTex;
 		BELT = belt;
-		RANGER_NAME = rangername;
+		RANGER_NAME = ultraname;
 	}
 
-	public UltraFormChangeItem(Properties properties, int belt, String formName, String rangername, MobEffectInstance... effects) {
+	public UltraFormChangeItem(Properties properties, int belt, String formName, String ultraname, MobEffectInstance... effects) {
 		super( properties);
 
 		potionEffectList = Lists.newArrayList(effects);
 		FORM_NAME = formName;
 		BELT = belt;
-		RANGER_NAME = rangername;
+		RANGER_NAME = ultraname;
 	}
 
 	public List<MobEffectInstance> getPotionEffectList() {
@@ -145,6 +152,8 @@ public class UltraFormChangeItem extends BaseItem {
 		return BELT_TEX;
 	}
 
+	public Double getFormDelay(){return formDelay;}
+
 	public List<UltraFormChangeItem> getAlternative () {
 		return alternative;
 	}
@@ -164,13 +173,14 @@ public class UltraFormChangeItem extends BaseItem {
 		return (GeckoLibCache.getBakedModels().get(FORM_MODEL)!=null ? getRangerName(rangerName)+FORM_NAME+".geo.json" : (get_Has_Static_Wings() ? "geo/ultrawing.geo.json" : "geo/ultra.geo.json"));
 	}
 
+	public Boolean get_Show_Head(){return SET_SHOW_HEAD;}
 	public Boolean get_Show_Face() {
 		return SET_SHOW_FACE;
 	}
-
 	public Boolean get_Show_under() {
 		return SET_SHOW_UNDER;
 	}
+	public Boolean get_Show_Player() {return SET_SHOW_PLAYER;}
 
 	public Boolean get_Is_Glowing() {
 		return IS_GLOWING;
@@ -190,6 +200,8 @@ public class UltraFormChangeItem extends BaseItem {
 	public Boolean get_Has_Static_Wings() {
 		return HAS_STATIC_WINGS;
 	}
+
+	public Boolean GetIsAttackForm(){return ATTACK_FORM;}
 
 	public int get_Stored_num() {
 		return Store_num;
@@ -241,6 +253,25 @@ public class UltraFormChangeItem extends BaseItem {
 	}
 	public UltraFormChangeItem SetShowUnder() {
 		SET_SHOW_UNDER = true;
+		return this;
+	}
+
+	public UltraFormChangeItem SetShowHead() {
+		SET_SHOW_HEAD = true;
+		return this;
+	}
+	public UltraFormChangeItem SetShowPlayer() {
+		SET_SHOW_PLAYER = true;
+		return this;
+	}
+
+	public UltraFormChangeItem SetFormDelay(double num) {
+		formDelay = num;
+		return this;
+	}
+
+	public UltraFormChangeItem SetHenshinTick(double tick) {
+		henshinTick = tick;
 		return this;
 	}
 
@@ -302,6 +333,12 @@ public class UltraFormChangeItem extends BaseItem {
 		RESET_FORM_MAIN=true;
 		return this;
 	}
+
+	public UltraFormChangeItem isAttackForm() {
+		ATTACK_FORM = true;
+		return this;
+	}
+
 	public UltraFormChangeItem SetFormToArmor() {
 		SET_TO_ARMOR_FORM=true;
 		return this;
@@ -415,7 +452,13 @@ public class UltraFormChangeItem extends BaseItem {
 	public Boolean canChange(Player player, UltraRiserItem belt, ItemStack stack) {
 
 		if (this == OtherItems.BLANK_FORM.get()) {
-			//return true;
+			return true;
+		}
+		if (this.GetIsAttackForm() && Objects.requireNonNull(player.getAttribute(UCAttributes.IS_TRANSFORMING)).getValue() != 0) {
+			return false;
+		}
+		if (this.GetIsAttackForm() && !belt.isTransformed(player)) {
+			return false;
 		}
 		if (hasIncompatibleForms) {
 			for (UltraFormChangeItem incompatibleForm : incompatibleForms) {
@@ -490,17 +533,29 @@ public class UltraFormChangeItem extends BaseItem {
 	}
 
 
-		public void OnTransformation (ItemStack itemstack, LivingEntity entity){
-			if (timeoutDuration != 0) {
-				if (entity instanceof Player player && !player.isCreative())
-					player.getCooldowns().addCooldown(this, this.lockDuration);
-			}
-			if (entity.level() instanceof ServerLevel sl) {
-				sl.sendParticles(ParticleTypes.GUST,
-						entity.getX(), entity.getY() + 1.0,
-						entity.getZ(), 1, 0, 0, 0, 1);
+	public void OnTransformation(ItemStack itemStack, LivingEntity entity) {
+		if (timeoutDuration != 0) {
+			if (entity instanceof Player player && !player.isCreative()) {
+				player.getCooldowns().addCooldown(this, this.lockDuration);
 			}
 		}
+	}
+
+	public void transformationEffect(ItemStack itemStack, LivingEntity entity) {
+		if (entity.level() instanceof ServerLevel sl) {
+			sl.sendParticles(ParticleTypes.GUST, entity.getX(), entity.getY() + 1.0, entity.getZ(), 1, 0, 0, 0, 1);
+		}
+	}
+
+	public void transformationEffect(ItemStack itemStack, LivingEntity entity, Double tick) {
+		if (tick == 30) {
+			transformationEffect(itemStack, entity);
+		}
+		if (tick == 1) {
+			UltraRiserItem.updateOldFormItem(itemStack);
+		}
+	}
+
 	public void SetUnlimitedModels(List<RenderLayerInfo> layerInfo, ItemStack itemStack, LivingEntity rider, EquipmentSlot slot) {
 	}
 	}

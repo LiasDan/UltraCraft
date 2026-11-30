@@ -7,15 +7,19 @@ import com.liasdan.ultracraft.entity.MobsCore;
 import com.liasdan.ultracraft.entity.boss.*;
 import com.liasdan.ultracraft.entity.footsoldier.*;
 import com.liasdan.ultracraft.items.OtherItems;
+import com.liasdan.ultracraft.items.others.UltraRiserItem;
+import com.liasdan.ultracraft.world.attribute.UCAttributes;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LightningBolt;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.npc.VillagerTrades;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.SwordItem;
@@ -24,16 +28,20 @@ import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.village.VillagerTradesEvent;
 import net.neoforged.neoforge.event.village.WandererTradesEvent;
 
 import java.util.List;
 import java.util.Objects;
+
+import static com.liasdan.ultracraft.world.attribute.UCAttributes.*;
 
 public class ModCommonEvents {
 
@@ -99,6 +107,17 @@ public class ModCommonEvents {
 	}
 
 	public static class CommonEvents {
+
+		@SubscribeEvent
+		public void onEntityTick(EntityTickEvent.Post event) {
+			if (event.getEntity() instanceof LivingEntity livingEntity) {
+				if (livingEntity.getAttribute(IS_TRANSFORMING).getBaseValue() != 0)
+					livingEntity.getAttribute(IS_TRANSFORMING).setBaseValue(livingEntity.getAttribute(IS_TRANSFORMING).getBaseValue() - 1);
+				if (livingEntity.getAttribute(IS_TRANSFORMING).getBaseValue() <= 0)
+					livingEntity.getAttribute(IS_TRANSFORMING).setBaseValue(0);
+			}
+		}
+
 		@SubscribeEvent
 		public void addCustomWandererTrades(WandererTradesEvent event) {
 			List<VillagerTrades.ItemListing> trades = event.getGenericTrades();
@@ -135,10 +154,12 @@ public class ModCommonEvents {
 		event.put(MobsCore.INPELAIZER.get(), InpelaizerEntity.setAttributes().build());
 		event.put(MobsCore.ALIEN_EMPERA.get(), AlienEmperaEntity.setAttributes().build());
 		event.put(MobsCore.TSURUGI.get(), TsurugiEntity.setAttributes().build());
+		event.put(MobsCore.DARKLOPS_ZERO.get(), DarklopsZeroEntity.setAttributes().build());
+		event.put(MobsCore.BELIAL.get(), BelialEntity.setAttributes().build());
 	}
 
 	@SubscribeEvent
 	public static void entitySpawnRestriction(RegisterSpawnPlacementsEvent event) {
-//		event.register(MobsCore.ZOLDERS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+		event.register(MobsCore.DARKLOPS_ZERO.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
 	}
 }

@@ -46,6 +46,9 @@
   "entity.ultracraft.inpelaizer": "Inpelaizer",
   "entity.ultracraft.alien_empera": "Alien Empera",
   "entity.ultracraft.tsurugi": "Hunter Knight Tsurugi",
+  "entity.ultracraft.darklops_zero": "Darklops Zero",
+  "entity.ultracraft.belial": "Ultraman Belial",
+  "entity.ultracraft.belial_kaiser": "Ultraman Belial Kaiser",
 
   "item.ultracraft.zetton_spawn_egg": "Zetton Spawn Egg",
   "item.ultracraft.yapool_spawn_egg": "Yapool Spawn Egg",
@@ -62,6 +65,8 @@
   "item.ultracraft.inpelaizer_spawn_egg": "Inpelaizer Spawn Egg",
   "item.ultracraft.alien_empera_spawn_egg": "Alien Empera Spawn Egg",
   "item.ultracraft.tsurugi_spawn_egg": "Hunter Knight Tsurugi Spawn Egg",
+  "item.ultracraft.darklops_zero_spawn_egg": "Darklops Zero Spawn Egg",
+  "item.ultracraft.belial_spawn_egg": "Ultraman Belial Spawn Egg",
 
   "block.ultracraft.camearra_boss_block": "Camearra Boss Block",
   "block.ultracraft.chaos_ultraman_boss_block": "Chaos Ultraman Boss Block",
@@ -70,6 +75,7 @@
   "tab.ultracraft.ultraman": "Showa Ultraman",
 
   "item.ultracraft.land_of_light_fragment": "Land of Light Fragment",
+  "block.ultracraft.land_of_light_block": "Land of Light Block",
   "block.ultracraft.meteor": "Meteor Block",
   "item.ultracraft.mantle_brooch": "Ultra Mantle Brooch",
 
@@ -206,6 +212,7 @@
   "ultracraft:camearra_energy.form": "Giant of Darkness: Camearra",
 
   "item.ultracraft.neo_frontier_space_dust": "Neo Frontier Space Dust",
+  "block.ultracraft.neo_frontier_space_dust_block": "Neo Frontier Space Dust Block",
   "block.ultracraft.cosmic_refiner": "Cosmic Refiner",
 
   "item.ultracraft.lieflasher": "Lieflasher",
@@ -249,6 +256,8 @@
 
   "ultracraft:neos_energy.form": "Ultra: Ultraman Neos",
   "ultracraft:ultraseven_21_energy.form": "Ultra: UltraSeven 21",
+
+  "item.ultracraft.vezard": "Vezard",
 
   //Ultraman Cosmos
   "tab.ultracraft.cosmos": "Ultraman Cosmos",
@@ -315,6 +324,8 @@
   "ultracraft:max_energy.form": "Ultra: Ultraman Max",
   "ultracraft:xenon_energy.form": "Ultra: Ultraman Xenon",
 
+  "item.ultracraft.max_galaxy": "Max Galaxy",
+
   //Ultraman Mebius
   "tab.ultracraft.mebius": "Ultraman Mebius",
 
@@ -347,13 +358,74 @@
   "item.ultracraft.zero_strong_corona_energy": "Ultraman Zero Strong Corona Energy",
   "item.ultracraft.zero_luna_miracle_energy": "Ultraman Zero Luna Miracle Energy",
   "item.ultracraft.zero_wild_burst_energy": "Ultraman Zero Wild Burst Energy",
+  "item.ultracraft.zero_shining_energy": "Ultraman Shining Zero Energy",
+
+  "item.ultracraft.ultimate_brace": "Ultimate Brace",
+  "item.ultracraft.tector_gear": "Tector Gear",
+  "item.ultracraft.tector_gear_hatred": "Tector Gear Hatred",
+
+  "item.ultracraft.mirror_shards": "Mirror Shards",
+  "item.ultracraft.mirror_visor": "Mirror Knight's Visor",
+
+  "item.ultracraft.empty_glenfire_core": "Empty Glenfire Core",
+  "item.ultracraft.glenfire_core": "Glenfire's Core",
+
+  "item.ultracraft.empty_jean_bot_core": "Empty Jean-Bot Core",
+  "item.ultracraft.jean_bot_core": "Jean-Bot's Core",
+
+  "item.ultracraft.empty_jean_nine_core": "Empty Jean-Nine Core",
+  "item.ultracraft.jean_killer_core": "Jean-Killer Core",
+  "item.ultracraft.gunpad_jean_nine": "Gunpad",
+
+  "item.ultracraft.saga_brace": "Saga Brace",
+
+  "item.ultracraft.belial_energy": "Ultraman Belial Energy",
+  "item.ultracraft.color_timer_belial": "Color Timer",
+  "item.ultracraft.kaiser_emeral": "Kaiser Emeral",
+
+  "item.ultracraft.dark_zero_eye": "Dark Zero Eye",
 
   "item.ultracraft.zero_slugger": "Zero Slugger",
+  "item.ultracraft.zero_twin_sword": "Zero Twin Sword",
+
+  "item.ultracraft.ultimate_sword": "Ultimate Sword",
+  "item.ultracraft.ultimate_bow": "Ultimate Bow",
+
+  "item.ultracraft.fire_stick": "Fire Stick",
+  "item.ultracraft.jean_axe": "Jean Axe",
+  "item.ultracraft.gunpad": "Gunpad",
+
+  "item.ultracraft.dark_slugger": "Dark Slugger",
 
   "ultracraft:zero_energy.form": "Ultra: Ultraman Zero",
   "ultracraft:zero_strong_corona_energy.form": "Ultra: Ultraman Zero Strong Corona",
-  "ultracraft:zero_luna_miracle_energy.form": "Ultra: Ultrman Zero Luna Miracle",
+  "ultracraft:zero_luna_miracle_energy.form": "Ultra: Ultraman Zero Luna Miracle",
   "ultracraft:zero_wild_burst_energy.form": "Ultra: Ultraman Zero Wild Burst",
+  "ultracraft:zero_shining_energy.form": "Ultra: Ultraman Shining Zero",
+
+  "ultracraft:ultimate_brace.form": "Ultra: Ultraman Ultimate Zero",
+  "ultracraft:ultimate_brace_strong_corona.form": "Ultra: Ultraman Ultimate Strong-Corona Zero",
+  "ultracraft:ultimate_brace_luna_miracle.form": "Ultra: Ultraman Ultimate Luna-Miracle Zero",
+  "ultracraft:ultimate_brace_shining.form": "Ultra: Ultraman Ultimate Shining Zero",
+
+  "ultracraft:tector_gear.form": "Ultra: Tector Gear Zero",
+  "ultracraft:tector_gear_hatred.form": "Ultra: Tector Gear Hatred Zero",
+
+  "ultracraft:mirror_shards.form": "Hero: Mirror Knight",
+  "ultracraft:corrupted_mirror_shards.form": "Corrupted Hero: Mirror Knight",
+  "ultracraft:empty_glenfire_core.form": "Hero: Glenfire",
+  "ultracraft:empty_jean_bot_core": "Hero: Jean-Bot",
+  "ultracraft:jean_bot_killer_core": "Corrupted Hero: Jean-Bot Killer",
+  "ultracraft:jean_nine_core": "Hero: Jean-Nine",
+  "ultracraft:jean_killer_core": "Villain: Jean-Killer",
+
+  "ultracraft:saga_energy.form": "Ultra: Ultraman Saga",
+
+  "ultracraft:belial_energy.form": "Dark Ultra: Ultraman Belial",
+  "ultracraft:kaiser_emeral.form": "Dark Ultra: Ultraman Belial Kaiser",
+  "ultracraft:kaiser_emeral_mantle.form": "Dark Ultra: Ultraman Belial Kaiser",
+
+  "ultracraft:zero_darkness_energy.form": "Dark Ultra: Ultraman Zero Darkness",
 
   //Other Ultras
   "item.ultracraft.nice_choco": "Nice Choco",

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "zero",
+  "pattern": [
+    "   ",
+    "dzc",
+	"   "
+  ],
+  "key": {
+	"z": {
+      "item": "ultracraft:zero_energy"
+    },
+    "d": {
+      "item": "ultracraft:dyna_strong_type_energy"
+    },
+    "c": {
+      "item": "ultracraft:cosmos_corona_energy"
+    }
+  },
+  "result": {
+    "id": "ultracraft:zero_strong_corona_energy"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ultracraft:land_of_light_block"
+    }
+  ],
+  "result": {
+    "id": "ultracraft:land_of_light_fragment",
+    "count": 9
+  }
+}

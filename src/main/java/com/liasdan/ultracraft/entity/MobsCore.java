@@ -107,6 +107,18 @@ public class MobsCore {
 	public static final DeferredItem<DeferredSpawnEggItem> TSURUGI_SPAWN_EGG = ITEMS.register("tsurugi_spawn_egg",
 			() -> new DeferredSpawnEggItem(TSURUGI,0x1c2e60, 0x8c9aa9, new Item.Properties()));
 
+	public static final DeferredHolder<EntityType<?>, EntityType<DarklopsZeroEntity>> DARKLOPS_ZERO = MOBLIST.register("darklops_zero",
+			() -> EntityType.Builder.of(DarklopsZeroEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F).clientTrackingRange(8).build(UltraCraftCore.MODID + ":darklops_zero"));
+
+	public static final DeferredItem<DeferredSpawnEggItem> DARKLOPS_ZERO_SPAWN_EGG = ITEMS.register("darklops_zero_spawn_egg",
+			() -> new DeferredSpawnEggItem(DARKLOPS_ZERO, 0x1f1f24, 0xe8531a, new Item.Properties()));
+
+	public static final DeferredHolder<EntityType<?>, EntityType<BelialEntity>> BELIAL = MOBLIST.register("belial",
+			() -> EntityType.Builder.of(BelialEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F).clientTrackingRange(8).build(UltraCraftCore.MODID + ":belial"));
+
+	public static final DeferredItem<DeferredSpawnEggItem> BELIAL_SPAWN_EGG = ITEMS.register("belial_spawn_egg",
+			() -> new DeferredSpawnEggItem(BELIAL, 0x18151a, 0xb81d24, new Item.Properties()));
+
 	public static void register(IEventBus eventBus) {
 		ITEMS.register(eventBus);
 	}

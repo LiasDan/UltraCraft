@@ -1,0 +1,6 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "ultracraft:block/neo_frontier_space_dust_block"
+    }
+  }

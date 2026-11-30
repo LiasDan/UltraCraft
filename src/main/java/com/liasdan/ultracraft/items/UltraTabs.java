@@ -149,6 +149,10 @@ public class UltraTabs {
 			}
 		}
 		else if(event.getTab() == UltraTabs.BlockTab.get()) {
+
+			event.accept(UltraBlocks.LAND_OF_LIGHT_BLOCK);
+			event.accept(UltraBlocks.NEO_FRONTIER_SPACE_DUST_BLOCK);
+
 			for (int i = 0; i < UltraTabs.BLOCKS.size(); i++)
 			{
 				event.accept( UltraTabs.BLOCKS.get(i));
@@ -172,6 +176,8 @@ public class UltraTabs {
 			event.accept(MobsCore.INPELAIZER_SPAWN_EGG);
 			event.accept(MobsCore.ALIEN_EMPERA_SPAWN_EGG);
 			event.accept(MobsCore.TSURUGI_SPAWN_EGG);
+			event.accept(MobsCore.DARKLOPS_ZERO_SPAWN_EGG);
+			event.accept(MobsCore.BELIAL_SPAWN_EGG);
 
 			for (int i = 0; i < UltraTabs.EGGS.size(); i++)
 			{

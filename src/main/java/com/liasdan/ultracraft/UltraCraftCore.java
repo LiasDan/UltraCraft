@@ -20,10 +20,13 @@ import com.liasdan.ultracraft.items.showa.ShowaUltramanItems;
 import com.liasdan.ultracraft.level.ModGameRules;
 import com.liasdan.ultracraft.world.attribute.UCAttributes;
 import com.mojang.logging.LogUtils;
+import net.minecraft.client.model.HeadedModel;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.item.Item;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -43,6 +46,7 @@ import org.slf4j.Logger;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 @Mod(UltraCraftCore.MODID)
 public class UltraCraftCore {
@@ -142,16 +146,19 @@ public class UltraCraftCore {
 	}
 
 	@SubscribeEvent
-	public void addRenderLivingEvent(RenderLivingEvent.Pre event) {
+	public void addRenderLivingEvent(RenderLivingEvent.Pre<?, ?> event) {
+		if (event.getRenderer().getModel() instanceof HumanoidModel<?> model) {
+			if (event.getEntity().getItemBySlot(EquipmentSlot.FEET).getItem() instanceof UltraRiserItem belt && belt.isTransformed(event.getEntity())) {
+				double tf = belt.getHenshinTick(event.getEntity().getItemBySlot(EquipmentSlot.FEET), event.getEntity());
+				double tag = belt.getRenderType(event.getEntity().getItemBySlot(EquipmentSlot.FEET), tf, event.getEntity());
 
-		if (event.getRenderer().getModel()instanceof PlayerModel model) {
-			if (event.getEntity().getItemBySlot(EquipmentSlot.FEET).getItem() instanceof UltraRiserItem
-					&& event.getEntity().getItemBySlot(EquipmentSlot.FEET).has(DataComponents.CUSTOM_DATA)) {
-				double tag = event.getEntity().getItemBySlot(EquipmentSlot.FEET).get(DataComponents.CUSTOM_DATA).copyTag().getDouble("render_type");
-				if (tag != 0) {
+				if (tag != 0&!(event.getEntity() instanceof ArmorStand)) {
 					model.setAllVisible(false);
-					if (tag != 1) model.head.visible = true;
-					else if (event.getEntity() instanceof BaseFootsoldierEntity) model.head.visible = false;
+					if (tag != 1) {
+						model.head.visible = true;
+					} else if (event.getEntity() instanceof BaseFootsoldierEntity) {
+						model.head.visible = false;
+					}
 					if (tag == 3) {
 						model.leftLeg.visible = true;
 						model.rightLeg.visible = true;
@@ -165,30 +172,28 @@ public class UltraCraftCore {
 						model.rightArm.visible = false;
 						model.body.visible = false;
 					}
-				} else if (event.getEntity() instanceof BaseFootsoldierEntity) model.setAllVisible(false);
-			} else if (event.getEntity() instanceof BaseFootsoldierEntity) model.setAllVisible(true);
+					if (tag == 4) {
+						model.head.visible = true;
+						model.hat.visible = true;
+					} else if (event.getEntity() instanceof BaseFootsoldierEntity) {
+						model.head.visible = false;
+						model.hat.visible = false;
+					}
+				} else {
+					model.setAllVisible(true);
+				}
+			} else if (!event.getEntity().getItemBySlot(EquipmentSlot.FEET).toString().contains("supersentaicraft") &&
+					!event.getEntity().getItemBySlot(EquipmentSlot.FEET).toString().contains("powerrangerscraft") &&
+					!event.getEntity().getItemBySlot(EquipmentSlot.FEET).toString().contains("kamenridercraft") &&
+					!event.getEntity().getItemBySlot(EquipmentSlot.FEET).toString().contains("tmntcraft")) {
+				model.setAllVisible(true);
+			}
 		}
-
-		float size = 1;
-		boolean Tall = event.getEntity().hasEffect(EffectCore.STRETCH);
-
-		if (event.getEntity().hasEffect(EffectCore.STRETCH)) {
-			size = size + ((event.getEntity().getEffect(EffectCore.STRETCH).getAmplifier()) +1f);
-		}
-
-		float size2 = event.getEntity().hasEffect(EffectCore.STRETCH) ? 1 : size;
-
-		if (event.getEntity().hasEffect(EffectCore.FLAT)) {
-			size2 = 0.04f;
-		}
-		float size3 = event.getEntity().hasEffect(EffectCore.STRETCH) ? 1 : size;
-		if (event.getEntity().hasEffect(EffectCore.WIDE)) {
-			size2 = (float) (size2 * 3);
-			size3 = (float) (size3 * 3);
-		}
-		event.getPoseStack().scale(size3, size, size2);
+		float sizeX = (float) Objects.requireNonNull(event.getEntity().getAttribute(UCAttributes.PLAYER_SIZE_X)).getValue();
+		float sizeY = (float) Objects.requireNonNull(event.getEntity().getAttribute(UCAttributes.PLAYER_SIZE_Y)).getValue();
+		float sizeZ = (float) Objects.requireNonNull(event.getEntity().getAttribute(UCAttributes.PLAYER_SIZE_Z)).getValue();
+		event.getPoseStack().scale(sizeX, sizeY, sizeZ);
 	}
-
 	@SubscribeEvent
 	public void addRenderPlayerEvent(RenderPlayerEvent.Pre event) {
 
@@ -219,6 +224,9 @@ public class UltraCraftCore {
 			event.registerEntityRenderer(MobsCore.INPELAIZER.get(), InpelaizerRenderer::new);
 			event.registerEntityRenderer(MobsCore.ALIEN_EMPERA.get(), AlienEmperaRenderer::new);
 			event.registerEntityRenderer(MobsCore.TSURUGI.get(), BasicEntityRenderer::new);
+
+			event.registerEntityRenderer(MobsCore.DARKLOPS_ZERO.get(), BasicEntityRenderer::new);
+			event.registerEntityRenderer(MobsCore.BELIAL.get(), BasicEntityRenderer::new);
 		}
 	}
 }

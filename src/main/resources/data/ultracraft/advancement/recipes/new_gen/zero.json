@@ -1,0 +1,32 @@
+{
+  "parent": "ultracraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "ultracraft:zero/ultra_zero_eye",
+      "ultracraft:zero/zero_slugger",
+      "ultracraft:zero/tector_gear",
+      "ultracraft:zero/zero_strong_corona_energy",
+      "ultracraft:zero/zero_luna_miracle_energy",
+      "ultracraft:zero/zero_shining_energy",
+      "ultracraft:zero/zero_wild_burst_energy",
+      "ultracraft:zero/saga_brace"
+    ]
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ultracraft:zero_energy"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ]
+}

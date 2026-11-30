@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "zero",
+  "pattern": [
+    "aaa",
+    "aba",
+	"aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:iron_bars"
+    },
+	"b": {
+      "item": "ultracraft:zero_energy"
+    }
+  },
+  "result": {
+    "id": "ultracraft:tector_gear"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "zero",
+  "pattern": [
+    " j ",
+    " b ",
+	"s l"
+  ],
+  "key": {
+	"b": {
+      "item": "ultracraft:zero_energy"
+    },
+    "j": {
+      "item": "ultracraft:joneus_energy"
+    },
+    "l": {
+      "item": "ultracraft:leo_energy"
+    },
+    "s": {
+      "item": "ultracraft:seven_energy"
+    }
+  },
+  "result": {
+    "id": "ultracraft:zero_wild_burst_energy"
+  }
+}

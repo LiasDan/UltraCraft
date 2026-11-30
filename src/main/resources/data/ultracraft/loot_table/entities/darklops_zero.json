@@ -1,0 +1,49 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultracraft:zero_energy"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ultracraft:mirror_shards"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ultracraft:empty_glenfire_core"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ultracraft:empty_jean_bot_core"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ultracraft:empty_jean_nine_core"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ultracraft:land_of_light_fragment",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultracraft:land_of_light_fragment"
+        }
+      ]
+    }
+  ]
+}

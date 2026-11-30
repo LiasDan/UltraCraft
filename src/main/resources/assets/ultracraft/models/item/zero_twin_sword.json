@@ -1,0 +1,35 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "item/generated",
+	"textures": {
+		"layer0": "ultracraft:item/zero_twin_sword"
+	},
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [-135, -90, 0],
+			"translation": [0, -2, -0.25],
+			"scale": [1.75, 1.75, 1]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [-135, 90, 0],
+			"translation": [0, -2, -0.25],
+			"scale": [1.75, 1.75, 1]
+		},
+		"firstperson_righthand": {
+			"rotation": [-135, -90, 0],
+			"translation": [0, -2, -0.25],
+			"scale": [1.75, 1.75, 1]
+		},
+		"firstperson_lefthand": {
+			"rotation": [-135, 90, 0],
+			"translation": [0, -2, -0.25],
+			"scale": [1.75, 1.75, 1]
+		},
+		"head": {
+			"rotation": [0, -180, 0],
+			"translation": [0, 13, 7]
+		}
+	},
+	"_comment": "Generated using MiningMark48's JSON Generator."
+}

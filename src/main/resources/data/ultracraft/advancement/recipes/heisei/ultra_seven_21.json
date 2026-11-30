@@ -2,7 +2,8 @@
   "parent": "ultracraft:recipes/root",
   "rewards": {
     "recipes": [
-      "ultracraft:neos/ultraseven_21_beam_lamp"
+      "ultracraft:neos/ultraseven_21_beam_lamp",
+      "ultracraft:neos/vezard"
     ]
   },
   "criteria": {

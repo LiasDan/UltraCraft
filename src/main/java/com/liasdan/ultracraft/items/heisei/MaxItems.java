@@ -5,6 +5,7 @@ import com.liasdan.ultracraft.client.renderer.armor.render_layer.render_layer_in
 import com.liasdan.ultracraft.effect.EffectCore;
 import com.liasdan.ultracraft.items.OtherItems;
 import com.liasdan.ultracraft.items.UltraTabs;
+import com.liasdan.ultracraft.items.others.BaseBlasterItem;
 import com.liasdan.ultracraft.items.others.UltraFormChangeItem;
 import com.liasdan.ultracraft.items.others.UltraRiserItem;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -14,6 +15,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ArmorMaterials;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Tiers;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -60,6 +62,9 @@ public class MaxItems {
             () -> new UltraRiserItem(ArmorMaterials.DIAMOND,"max",MAX_ENERGY, OtherItems.ULTRAMAN_HELMET,OtherItems.ULTRAMAN_CHESTPLATE,OtherItems.ULTRAMAN_LEGGINGS,new Item.Properties()).AddToTabList(UltraTabs.MAX).ChangeRepairItem(OtherItems.LAND_OF_LIGHT_FRAGMENT.get()));
     public static final DeferredItem<Item> COLOR_TIMER_XENON = ITEMS.register("color_timer_xenon",
             () -> new UltraRiserItem(ArmorMaterials.DIAMOND,"xenon",XENON_ENERGY, OtherItems.ULTRAMAN_HELMET,OtherItems.ULTRAMAN_CHESTPLATE,OtherItems.ULTRAMAN_LEGGINGS,new Item.Properties()).AddToTabList(UltraTabs.MAX).ChangeRepairItem(OtherItems.LAND_OF_LIGHT_FRAGMENT.get()));
+
+    public static final DeferredItem<BaseBlasterItem> MAX_GALAXY = ITEMS.register("max_galaxy",
+            () -> new BaseBlasterItem(Tiers.DIAMOND, 5, -2.4F, new Item.Properties()).IsSwordGun().AddToTabList(UltraTabs.MAX).ChangeRepairItem(OtherItems.LAND_OF_LIGHT_FRAGMENT.get()));
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);

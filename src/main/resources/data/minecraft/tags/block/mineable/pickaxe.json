@@ -3,6 +3,8 @@
   "values": [
     "#ultracraft:boss_blocks",
     "#ultracraft:machines",
-    "ultracraft:meteor"
+    "ultracraft:meteor",
+    "ultracraft:land_of_light_block",
+    "ultracraft:neo_frontier_space_dust_block"
   ]
 }
