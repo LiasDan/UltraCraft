@@ -70,6 +70,9 @@ public class ShowaUltramanItems {
 					if (slot == EquipmentSlot.HEAD && rider.getHealth()<5) {
 						if (((rider.tickCount / 15) & 1) == 0) layerInfo.add(new RenderLayerInfo("ultra_seven_dark_beam_lamp","seven"));
 					}
+					if (!rider.isHolding(EYE_SLUGGER.get())) {
+						layerInfo.add(new RenderLayerInfo("eye_slugger", "seven"));
+					}
 				}
 			}.ChangeModel("geo/seven.geo.json").AddToTabList(UltraTabs.ULTRAMAN));
 	public static final DeferredItem<Item> SEVEN_X_ENERGY = ITEMS.register("seven_x_energy",

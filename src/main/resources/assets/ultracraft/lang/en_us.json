@@ -414,10 +414,10 @@
   "ultracraft:mirror_shards.form": "Hero: Mirror Knight",
   "ultracraft:corrupted_mirror_shards.form": "Corrupted Hero: Mirror Knight",
   "ultracraft:empty_glenfire_core.form": "Hero: Glenfire",
-  "ultracraft:empty_jean_bot_core": "Hero: Jean-Bot",
-  "ultracraft:jean_bot_killer_core": "Corrupted Hero: Jean-Bot Killer",
-  "ultracraft:jean_nine_core": "Hero: Jean-Nine",
-  "ultracraft:jean_killer_core": "Villain: Jean-Killer",
+  "ultracraft:empty_jean_bot_core.form": "Hero: Jean-Bot",
+  "ultracraft:jean_bot_killer_core.form": "Corrupted Hero: Jean-Bot Killer",
+  "ultracraft:jean_nine_core.form": "Hero: Jean-Nine",
+  "ultracraft:jean_killer_core.form": "Villain: Jean-Killer",
 
   "ultracraft:saga_energy.form": "Ultra: Ultraman Saga",
 

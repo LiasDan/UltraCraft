@@ -37,7 +37,7 @@ public class ZeroItems {
                     new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
                     new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 1, true, false)) {
                 public void SetUnlimitedModels(List<RenderLayerInfo> layerInfo, ItemStack itemStack, LivingEntity rider, EquipmentSlot slot) {
-                    if (rider.getItemBySlot(EquipmentSlot.OFFHAND).getItem() != ZERO_SLUGGER.asItem() && rider.getItemBySlot(EquipmentSlot.MAINHAND).getItem() != ZeroItems.ZERO_SLUGGER.asItem()) {
+                    if (rider.getItemBySlot(EquipmentSlot.OFFHAND).getItem() != ZERO_SLUGGER.asItem() && rider.getItemBySlot(EquipmentSlot.MAINHAND).getItem() != ZeroItems.ZERO_SLUGGER.asItem() || rider.getItemBySlot(EquipmentSlot.MAINHAND).getItem() != ZeroItems.ZERO_TWIN_SWORD.asItem()) {
                             layerInfo.add(new RenderLayerInfo("zero_slugger", "seven"));
                         }
                     }
