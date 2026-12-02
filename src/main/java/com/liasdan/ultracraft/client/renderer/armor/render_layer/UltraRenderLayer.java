@@ -74,8 +74,7 @@ public class UltraRenderLayer<T extends UltraArmorItem> extends GeoRenderLayer<T
 
     @Nullable
     protected RenderType getRenderType(ResourceLocation text) {
-        if (text.getPath().equals((ResourceLocation.fromNamespaceAndPath(UltraCraftCore.MODID, "textures/armor/blank.png")).getPath()) ||
-                text.getPath().equals((ResourceLocation.fromNamespaceAndPath(UltraCraftCore.MODID, "textures/armor/tire/no_tire.png")).getPath()))
+        if (text.getPath().equals((ResourceLocation.fromNamespaceAndPath(UltraCraftCore.MODID, "textures/armor/blank.png")).getPath()))
             return null;
         return RenderType.entityTranslucent(text);
     }

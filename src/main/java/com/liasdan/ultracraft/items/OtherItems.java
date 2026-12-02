@@ -4,6 +4,7 @@ import com.liasdan.ultracraft.UltraCraftCore;
 import com.liasdan.ultracraft.client.renderer.armor.render_layer.render_layer_info.RenderLayerInfo;
 import com.liasdan.ultracraft.effect.EffectCore;
 import com.liasdan.ultracraft.items.others.*;
+import com.liasdan.ultracraft.items.showa.ShowaUltramanItems;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -144,7 +145,7 @@ public class OtherItems {
 				}
 			}.addAlternative(MANTLE_BROOCH_ACE.get()));
 	public static final DeferredItem<Item> MANTLE_BROOCH_SEVEN = ITEMS.register("mantle_brooch_seven",
-			() -> new UltraFormChangeItem(new Item.Properties(),0,"","ultra_seven","",
+			() -> new UltraFormChangeItem(new Item.Properties(),0,"","ultra_seven","king_buckle",
 					new MobEffectInstance(EffectCore.FLYING, 40, 0,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 1,true,false),
@@ -156,6 +157,9 @@ public class OtherItems {
 						layerInfo.add(new RenderLayerInfo("brother_mantle", "ultracape"));
 					if (slot == EquipmentSlot.HEAD && rider.getHealth()<5) {
 						if (((rider.tickCount / 15) & 1) == 0) layerInfo.add(new RenderLayerInfo("ultra_seven_dark_beam_lamp","seven"));
+					}
+					if (!rider.isHolding(ShowaUltramanItems.EYE_SLUGGER.get())) {
+						layerInfo.add(new RenderLayerInfo("eye_slugger", "seven"));
 					}
 				}
 			}.addAlternative(MANTLE_BROOCH_JACK.get()).ChangeModel("geo/seven.geo.json"));
