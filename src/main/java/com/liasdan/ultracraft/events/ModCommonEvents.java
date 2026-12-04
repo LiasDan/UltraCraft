@@ -160,6 +160,7 @@ public class ModCommonEvents {
 
 	@SubscribeEvent
 	public static void entitySpawnRestriction(RegisterSpawnPlacementsEvent event) {
+		event.register(MobsCore.DARK_ZAGI.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
 		event.register(MobsCore.DARKLOPS_ZERO.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
 	}
 }
